@@ -46,8 +46,8 @@ const Chat = ({ conversationId }) => {
             conversationId: roomId,
             sender: user._id,
             text: newMessage,
-            createdAt: new Date().toISOString() // for optimistic UI
-        };
+            createdAt: new Date().toISOString() 
+                };
 
         await socket.emit('send_message', messageData);
         setMessages((list) => [...list, messageData]);

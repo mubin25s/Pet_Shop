@@ -10,7 +10,7 @@ const Chat = ({ conversationId }) => {
     const { user } = useAuth();
     const [messages, setMessages] = useState([]);
     const [newMessage, setNewMessage] = useState('');
-    // Use user ID as room if generic support chat
+
     const roomId = conversationId || user?._id;
     const messagesEndRef = useRef(null);
 
@@ -20,7 +20,7 @@ const Chat = ({ conversationId }) => {
         socket = io('http://localhost:5000');
         socket.emit('join_room', roomId);
 
-        // Fetch history
+       
         const fetchHistory = async () => {
             try {
                 const res = await axios.get(`http://localhost:5000/api/messages/${roomId}`);
